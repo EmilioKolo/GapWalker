@@ -1,0 +1,273 @@
+
+##################################################################
+# High threshold scripts
+python cli_main.py run-all \
+    -2 ./data/anchorA.fasta \
+    -1 ./data/anchorB.fasta \
+    -i ./data/runs_3511.fastq \
+    -o ./output/3511_full_pipeline_99 \
+    -t 6 \
+    --max-iter 20 \
+    --top-n 10 \
+    -p left \
+    --threshold-identity 99 \
+    --threshold-coverage 99; \
+python cli_main.py run-all \
+    -2 ./data/anchorA.fasta \
+    -1 ./data/anchorB.fasta \
+    -i ./data/runs_3512.fastq \
+    -o ./output/3512_full_pipeline_99 \
+    -t 6 \
+    --max-iter 20 \
+    --top-n 10 \
+    -p left \
+    --threshold-identity 99 \
+    --threshold-coverage 99; \
+python cli_main.py run-all \
+    -2 ./data/anchorA.fasta \
+    -1 ./data/anchorB.fasta \
+    -i ./data/runs_3567.fastq \
+    -o ./output/3567_full_pipeline_99 \
+    -t 6 \
+    --max-iter 20 \
+    --top-n 10 \
+    -p left \
+    --threshold-identity 99 \
+    --threshold-coverage 99; \
+python cli_main.py run-all \
+    -2 ./data/anchorA.fasta \
+    -1 ./data/anchorB.fasta \
+    -i ./data/runs_3569.fastq \
+    -o ./output/3569_full_pipeline_99 \
+    -t 6 \
+    --max-iter 20 \
+    --top-n 10 \
+    -p left \
+    --threshold-identity 99 \
+    --threshold-coverage 99
+
+# Coverage plots
+python cli_coverage_plot.py \
+    -i ./output/3511_full_pipeline_99/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3511_full_pipeline_99/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3512_full_pipeline_99/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3512_full_pipeline_99/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3567_full_pipeline_99/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3567_full_pipeline_99/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3569_full_pipeline_99/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3569_full_pipeline_99/full_consensus \
+    -m 600
+
+# Align fastas
+python align_fastas.py \
+    --fasta1 ./output/3511_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorA.fasta \
+    --out-prefix ./output/3511_full_pipeline_99/consensus_to_anchorA \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3511_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorB.fasta \
+    --out-prefix ./output/3511_full_pipeline_99/consensus_to_anchorB \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./data/C_glabrata_CBS138_ChrC.fasta \
+    --fasta2 ./output/3511_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --out-prefix ./output/3511_full_pipeline_99/consensus_to_ChrC \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3512_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorA.fasta \
+    --out-prefix ./output/3512_full_pipeline_99/consensus_to_anchorA \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3512_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorB.fasta \
+    --out-prefix ./output/3512_full_pipeline_99/consensus_to_anchorB \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./data/C_glabrata_CBS138_ChrC.fasta \
+    --fasta2 ./output/3512_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --out-prefix ./output/3512_full_pipeline_99/consensus_to_ChrC \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3567_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorA.fasta \
+    --out-prefix ./output/3567_full_pipeline_99/consensus_to_anchorA \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3567_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorB.fasta \
+    --out-prefix ./output/3567_full_pipeline_99/consensus_to_anchorB \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./data/C_glabrata_CBS138_ChrC.fasta \
+    --fasta2 ./output/3567_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --out-prefix ./output/3567_full_pipeline_99/consensus_to_ChrC \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3569_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorA.fasta \
+    --out-prefix ./output/3569_full_pipeline_99/consensus_to_anchorA \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3569_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorB.fasta \
+    --out-prefix ./output/3569_full_pipeline_99/consensus_to_anchorB \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./data/C_glabrata_CBS138_ChrC.fasta \
+    --fasta2 ./output/3569_full_pipeline_99/05-concatenate-evaluate/output_full_consensus.fasta \
+    --out-prefix ./output/3569_full_pipeline_99/consensus_to_ChrC \
+    --mafft-threads 4
+
+##################################################################
+# Coverage plots
+python cli_coverage_plot.py \
+    -i ./output/3511_full_pipeline_long/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3511_full_pipeline_long/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3512_full_pipeline_long/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3512_full_pipeline_long/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3567_full_pipeline_long/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3567_full_pipeline_long/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3569_full_pipeline_long/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3569_full_pipeline_long/full_consensus \
+    -m 600
+
+# Align fastas
+python align_fastas.py \
+    --fasta1 ./output/3511_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorA.fasta \
+    --out-prefix ./output/3511_full_pipeline_long/consensus_to_anchorA \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3511_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorB.fasta \
+    --out-prefix ./output/3511_full_pipeline_long/consensus_to_anchorB \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./data/C_glabrata_CBS138_ChrC.fasta \
+    --fasta2 ./output/3511_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --out-prefix ./output/3511_full_pipeline_long/consensus_to_ChrC \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3512_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorA.fasta \
+    --out-prefix ./output/3512_full_pipeline_long/consensus_to_anchorA \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3512_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorB.fasta \
+    --out-prefix ./output/3512_full_pipeline_long/consensus_to_anchorB \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./data/C_glabrata_CBS138_ChrC.fasta \
+    --fasta2 ./output/3512_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --out-prefix ./output/3512_full_pipeline_long/consensus_to_ChrC \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3567_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorA.fasta \
+    --out-prefix ./output/3567_full_pipeline_long/consensus_to_anchorA \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3567_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorB.fasta \
+    --out-prefix ./output/3567_full_pipeline_long/consensus_to_anchorB \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./data/C_glabrata_CBS138_ChrC.fasta \
+    --fasta2 ./output/3567_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --out-prefix ./output/3567_full_pipeline_long/consensus_to_ChrC \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3569_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorA.fasta \
+    --out-prefix ./output/3569_full_pipeline_long/consensus_to_anchorA \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./output/3569_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --fasta2 ./data/anchorB.fasta \
+    --out-prefix ./output/3569_full_pipeline_long/consensus_to_anchorB \
+    --mafft-threads 4; \
+python align_fastas.py \
+    --fasta1 ./data/C_glabrata_CBS138_ChrC.fasta \
+    --fasta2 ./output/3569_full_pipeline_long/05-concatenate-evaluate/output_full_consensus.fasta \
+    --out-prefix ./output/3569_full_pipeline_long/consensus_to_ChrC \
+    --mafft-threads 4
+
+##################################################################
+# Right-way scripts
+python cli_main.py run-all \
+    -2 ./data/anchorA.fasta \
+    -1 ./data/anchorB.fasta \
+    -i ./data/runs_3511.fastq \
+    -o ./output/3511_full_pipeline_right \
+    -t 6 \
+    --max-iter 20 \
+    --top-n 10 \
+    -p right \
+    --threshold-identity 98 \
+    --threshold-coverage 98; \
+python cli_main.py run-all \
+    -2 ./data/anchorA.fasta \
+    -1 ./data/anchorB.fasta \
+    -i ./data/runs_3512.fastq \
+    -o ./output/3512_full_pipeline_right \
+    -t 6 \
+    --max-iter 20 \
+    --top-n 10 \
+    -p right \
+    --threshold-identity 98 \
+    --threshold-coverage 98; \
+python cli_main.py run-all \
+    -2 ./data/anchorA.fasta \
+    -1 ./data/anchorB.fasta \
+    -i ./data/runs_3567.fastq \
+    -o ./output/3567_full_pipeline_right \
+    -t 6 \
+    --max-iter 20 \
+    --top-n 10 \
+    -p right \
+    --threshold-identity 98 \
+    --threshold-coverage 98; \
+python cli_main.py run-all \
+    -2 ./data/anchorA.fasta \
+    -1 ./data/anchorB.fasta \
+    -i ./data/runs_3569.fastq \
+    -o ./output/3569_full_pipeline_right \
+    -t 6 \
+    --max-iter 20 \
+    --top-n 10 \
+    -p right \
+    --threshold-identity 98 \
+    --threshold-coverage 98
+
+# Coverage plots
+python cli_coverage_plot.py \
+    -i ./output/3511_full_pipeline_99/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3511_full_pipeline_99/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3512_full_pipeline_99/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3512_full_pipeline_99/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3567_full_pipeline_99/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3567_full_pipeline_99/full_consensus \
+    -m 600; \
+python cli_coverage_plot.py \
+    -i ./output/3569_full_pipeline_99/05-concatenate-evaluate/output_full_consensus_coverage.txt \
+    -o ./output/3569_full_pipeline_99/full_consensus \
+    -m 600
